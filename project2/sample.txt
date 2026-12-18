@@ -1,0 +1,40 @@
+Unix is a family of operating systems whose story begins at Bell Labs in 1969.
+Ken Thompson and Dennis Ritchie wrote the first version of Unix on a small
+PDP-7 computer, and a few years later they rewrote most of the system in C.
+Writing the kernel in a high-level language was unusual at the time, and it
+made Unix much easier to move from one machine to another.
+
+The design of Unix is built on a handful of simple ideas. Everything is a file:
+ordinary documents, directories, devices and even the connections between
+programs are handled through the same small set of calls. A program should do
+one thing and do it well, and the output of one program should be usable as the
+input of another.
+
+The shell is the program that reads the commands you type. It starts other
+programs, passes them their arguments, and connects them with pipes. A pipe
+sends the output of the first command straight into the input of the second,
+so small tools such as grep, sort, uniq and wc can be combined into a powerful
+chain without writing any new code.
+
+The command wc counts the lines, words and characters of a file, and grep
+prints the lines that contain a pattern. This project imitates both of them:
+textstat reads a text file line by line with fgets and keeps all of its data
+in plain char arrays, the way C programs on early Unix systems did.
+
+Universities received copies of Unix in the seventies, and students and
+researchers soon added their own tools. The Berkeley version introduced
+virtual memory and the networking code that later carried much of the early
+internet. Commercial vendors built their own variants, and the many versions
+were eventually described by common standards such as POSIX.
+
+In 1991 Linus Torvalds started writing Linux, a new kernel that behaves like
+Unix but does not share its original code. Together with the GNU tools it
+became a complete free operating system. Today Linux runs phones, servers,
+routers and most of the supercomputers in the world, and macOS is a certified
+Unix system as well.
+
+Learning Unix is therefore still worthwhile. The commands, the file system
+and the habit of combining small programs appear in almost every modern
+environment, from a laptop terminal to a cloud server. Systems programming
+courses use C and Unix together because the language and the system were
+designed side by side, and each one explains the other.

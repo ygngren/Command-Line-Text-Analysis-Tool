@@ -1,6 +1,4 @@
-# COMP 205 - Project 2: Command-Line Text Analysis Tool (textstat)
-#   make        -> builds ./textstat
-#   make clean  -> removes object files and the executable
+
 
 CXX      = g++
 CXXFLAGS = -std=c++17 -Wall -Wextra

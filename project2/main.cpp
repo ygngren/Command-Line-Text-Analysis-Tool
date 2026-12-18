@@ -1,7 +1,6 @@
 /*
- * main.cpp
- * COMP 205 - Project 2: Command-Line Text Analysis Tool (textstat)
- *
+
+ * How to use this program:
  *   ./textstat <file> -c                 character, word and line counts
  *   ./textstat <file> -f <word>          lines containing the word
  *   ./textstat <file> -t <N>             the N most frequent words

@@ -10,8 +10,7 @@
 /*
  * to_lower - converts one ASCII uppercase letter to lowercase
  *            (written by hand instead of using tolower from <cctype>).
- * Parameters: c - any character
- * Returns   : the lowercase letter if c is 'A'..'Z', otherwise c unchanged
+ 
  */
 char to_lower(char c)
 {
@@ -24,10 +23,6 @@ char to_lower(char c)
  * str_to_lower - copies src into dst while converting it to lowercase.
  *                At most dst_size - 1 characters are copied, so dst can
  *                never overflow; dst is always '\0'-terminated.
- * Parameters: dst      - destination array
- *             src      - source string
- *             dst_size - size of dst in bytes
- * Returns   : nothing
  */
 void str_to_lower(char *dst, const char *src, int dst_size)
 {
@@ -43,8 +38,7 @@ void str_to_lower(char *dst, const char *src, int dst_size)
 /*
  * is_space - checks for a white-space character (same set as isspace:
  *            space, tab, newline, carriage return, vertical tab, form feed).
- * Parameters: c - any character
- * Returns   : 1 if c is white space, 0 otherwise
+
  */
 int is_space(char c)
 {
@@ -56,8 +50,6 @@ int is_space(char c)
  * is_word_char - checks whether c can be part of a word: an ASCII letter,
  *                a digit, or a byte >= 128 (part of a UTF-8 letter such as
  *                'ç' or 'ş', so Turkish words are not split apart).
- * Parameters: c - any character
- * Returns   : 1 if c belongs to a word, 0 if it is a separator
  */
 int is_word_char(char c)
 {
@@ -70,8 +62,7 @@ int is_word_char(char c)
 /*
  * is_all_digits - checks that a string is non-empty and contains only
  *                 the digits 0-9 (used before calling atoi).
- * Parameters: s - the string to check
- * Returns   : 1 if s is a non-empty string of digits, 0 otherwise
+
  */
 int is_all_digits(const char *s)
 {
@@ -85,12 +76,9 @@ int is_all_digits(const char *s)
     }
     return 1;
 }
-
 /*
  * is_valid_word - checks that a command-line word is 1..31 characters long
  *                 and contains only word characters (no spaces/punctuation).
- * Parameters: s - the string to check
- * Returns   : 1 if s is a valid word, 0 otherwise
  */
 int is_valid_word(const char *s)
 {
@@ -105,15 +93,10 @@ int is_valid_word(const char *s)
     }
     return 1;
 }
-
 /*
  * is_whole_word - checks that text[start..end-1] is a whole word, i.e. the
  *                 character before it and the character after it are not
  *                 word characters (so "the" does not match inside "other").
- * Parameters: text  - the line being searched
- *             start - index of the first character of the match
- *             end   - index just after the match (may point to '\0')
- * Returns   : 1 if the match is a whole word, 0 otherwise
  */
 int is_whole_word(const char *text, int start, int end)
 {
@@ -123,12 +106,9 @@ int is_whole_word(const char *text, int start, int end)
         return 0;
     return 1;
 }
-
 /*
  * strip_newline - removes the line ending read by fgets: the string is cut
- *                 at the first '\n' or '\r' found with strchr.
- * Parameters: s - the string to modify in place
- * Returns   : nothing
+ *                 at the first '\n' or '\r' found with strchr
  */
 void strip_newline(char *s)
 {
@@ -141,16 +121,9 @@ void strip_newline(char *s)
     if (p != NULL)
         *p = '\0';
 }
-
 /*
  * append_text - appends the first n characters of src to dst, but only if
  *               they fit: this is a bounds-checked strncat.
- * Parameters: dst      - '\0'-terminated destination array
- *             dst_size - size of dst in bytes
- *             src      - characters to append
- *             n        - how many characters of src to append
- * Returns   : 1 if the text was appended, 0 if there was not enough room
- *             (dst is left unchanged in that case)
  */
 int append_text(char *dst, int dst_size, const char *src, int n)
 {
